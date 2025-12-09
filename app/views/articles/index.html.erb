@@ -1,0 +1,38 @@
+<h1>Artículos del Blog</h1>
+
+<% if user_signed_in? %>
+  <div style="margin-bottom: 1rem;">
+    <%= link_to "Nuevo Artículo", new_article_path, style: "background: #007bff; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 4px;" %>
+  </div>
+<% end %>
+
+<div id="articles">
+  <% if @articles.any? %>
+    <% @articles.each do |article| %>
+      <div class="article">
+        <h2><%= link_to article.title, article %></h2>
+        <p><%= truncate(article.content, length: 150) %></p>
+        <small>
+          Publicado por: <strong><%= article.user.email %></strong> 
+          el <%= article.created_at.strftime("%d/%m/%Y a las %H:%M") %>
+        </small>
+        
+        <div class="article-actions" style="margin-top: 0.5rem;">
+          <%= link_to "Ver", article %>
+          
+          <% if can? :update, article %>
+            <%= link_to "Editar", edit_article_path(article) %>
+          <% end %>
+          
+          <% if can? :destroy, article %>
+            <%= link_to "Eliminar", article, 
+                  data: { turbo_method: :delete, turbo_confirm: "¿Estás seguro de eliminar este artículo?" },
+                  style: "color: red;" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <p>No hay artículos publicados aún.</p>
+  <% end %>
+</div>
